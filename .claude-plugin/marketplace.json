@@ -1,0 +1,27 @@
+{
+  "name": "xenodium-skills",
+  "owner": {
+    "name": "Alvaro Ramirez",
+    "email": "me@xenodium.com"
+  },
+  "metadata": {
+    "description": "General-purpose Claude Code skills",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "description": "General-purpose skills: commit messages, SwiftUI previews and Xcode build/run",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/succinct-commit-message",
+        "./skills/swiftui-preview",
+        "./skills/xcode-build-device",
+        "./skills/xcode-build-simulator",
+        "./skills/xcode-run-device",
+        "./skills/xcode-run-simulator"
+      ]
+    }
+  ]
+}
