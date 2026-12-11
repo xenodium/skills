@@ -38,19 +38,24 @@ Build, install, and launch the app on a wired-connected iOS device via Xcode 15+
 
 ## Install
 
+Pick one of the following. Don't use both, or Claude Code will see duplicate skills.
+
+### Any agent, via skld
+
+[agent-skill-linker](https://github.com/xenodium/agent-skill-linker) (`skld`) symlinks the skills into every coding agent you have installed (Claude Code, Codex, Gemini CLI, Copilot CLI, Amp, OpenCode, Cursor).
+
+```sh
+git clone https://github.com/xenodium/skills
+skld link skills
+```
+
+Update with `git pull` in the clone. Uninstall with `skld unlink skills`.
+
+### Claude Code, as a plugin
+
 ```sh
 claude plugin marketplace add xenodium/skills
 claude plugin install skills@xenodium-skills
 ```
 
-## Update
-
-```sh
-claude plugin marketplace update xenodium-skills
-```
-
-## Uninstall
-
-```sh
-claude plugin uninstall skills
-```
+Update with `claude plugin marketplace update xenodium-skills`. Uninstall with `claude plugin uninstall skills`.
