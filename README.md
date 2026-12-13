@@ -8,6 +8,14 @@ For Emacs-specific skills, see [emacs-skills](https://github.com/xenodium/emacs-
 
 ## Skills
 
+### /firefox
+
+Inspect and interact with your running Firefox (read pages, fill forms, click, take screenshots) over WebDriver BiDi, using your existing tabs and logins. Asks once per task before changing anything. Requires Node 22+ and Firefox started with `--remote-debugging-port 9222`. If it isn't, the skill offers to restart Firefox with it enabled, keeping your tabs (macOS).
+
+### /miniscan
+
+Scan everything in a ScanSnap's document feeder into one cropped, upright, searchable PDF via the [miniscan](https://github.com/xenodium/miniscan) CLI, then preview it inline. Also activates when you ask to scan documents. Requires `miniscan` on `$PATH`.
+
 ### /succinct-commit-message
 
 Draft a succinct commit message for the current changes (staged, or all local changes if nothing is staged), following the repository's existing commit style. Doesn't commit.
