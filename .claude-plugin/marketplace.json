@@ -17,6 +17,7 @@
       "skills": [
         "./skills/firefox",
         "./skills/miniscan",
+        "./skills/stage-succinct-commit-message",
         "./skills/succinct-commit-message",
         "./skills/swiftui-preview",
         "./skills/xcode-build-device",

@@ -28,6 +28,10 @@ or Claude Code: `claude mcp add --scope user firefox -- npx -y @mozilla/firefox-
 
 Scan everything in a ScanSnap's document feeder into one cropped, upright, searchable PDF via the [miniscan](https://github.com/xenodium/miniscan) CLI, then preview it inline. Also activates when you ask to scan documents. Requires `miniscan` on `$PATH`.
 
+### /stage-succinct-commit-message
+
+Like `/succinct-commit-message`, but first stages the local changes that belong together (keeping anything already staged), then drafts the message for them. Leaves unrelated changes unstaged and tells you which. Doesn't commit.
+
 ### /succinct-commit-message
 
 Draft a succinct commit message for the current changes (staged, or all local changes if nothing is staged), following the repository's existing commit style. Doesn't commit.
