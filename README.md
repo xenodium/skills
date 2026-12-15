@@ -10,7 +10,19 @@ For Emacs-specific skills, see [emacs-skills](https://github.com/xenodium/emacs-
 
 ### /firefox
 
-Inspect and interact with your running Firefox (read pages, fill forms, click, take screenshots) over WebDriver BiDi, using your existing tabs and logins. Asks once per task before changing anything. Requires Node 22+ and Firefox started with `--remote-debugging-port 9222`. If it isn't, the skill offers to restart Firefox with it enabled, keeping your tabs (macOS).
+Do a task in Firefox (browse, read, fill forms, click, take screenshots) via Mozilla's [firefox-mcp](https://github.com/mozilla/firefox-mcp), which runs its own Firefox with a dedicated, persistent profile. Asks once per task before changing anything. Requires the MCP server, named `firefox`, e.g. via [agent-shell](https://github.com/xenodium/agent-shell):
+
+```elisp
+(setq agent-shell-mcp-servers
+      '(((name . "firefox")
+         (command . "npx")
+         (args . ("-y" "@mozilla/firefox-mcp@latest"
+                  "--autoProfile"
+                  "--pref" "remote.prefs.recommended=false"))
+         (env . ()))))
+```
+
+or Claude Code: `claude mcp add --scope user firefox -- npx -y @mozilla/firefox-mcp@latest --autoProfile --pref remote.prefs.recommended=false`.
 
 ### /miniscan
 

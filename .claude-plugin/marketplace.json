@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "skills",
-      "description": "General-purpose skills: Firefox control, document scanning, commit messages, SwiftUI previews and Xcode build/run",
+      "description": "General-purpose skills: Firefox tasks, document scanning, commit messages, SwiftUI previews and Xcode build/run",
       "source": "./",
       "strict": false,
       "skills": [
