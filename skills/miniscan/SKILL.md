@@ -29,9 +29,9 @@ Progress is printed to stderr (`miniscan: ...`). On success, the only line on st
 On success, output exactly this template and nothing else, where `N` is the page count from the `miniscan: scanned N page(s)` log line, `NAME.pdf` is the file name without its directory, and `PATH` is the full path:
 
 ```
-Scanned [NAME.pdf](PATH)
+Scanned [NAME.pdf](<PATH>)
 
-![Scan](PATH)
+![Scan](<PATH>)
 
 N page(s)
 ```
@@ -39,9 +39,9 @@ N page(s)
 Use "page" when `N` is 1 and "pages" otherwise. For example:
 
 ```
-Scanned [2026-12-11_194512.pdf](/Users/me/Scans/2026-12-11_194512.pdf)
+Scanned [2026-12-11_194512 Acme Energy electricity bill.pdf](</Users/me/Scans/2026-12-11_194512 Acme Energy electricity bill.pdf>)
 
-![Scan](/Users/me/Scans/2026-12-11_194512.pdf)
+![Scan](</Users/me/Scans/2026-12-11_194512 Acme Energy electricity bill.pdf>)
 
 2 pages
 ```
@@ -49,7 +49,8 @@ Scanned [2026-12-11_194512.pdf](/Users/me/Scans/2026-12-11_194512.pdf)
 ## Rules
 
 - Always run `miniscan` with no options. Its defaults are the user's preferences.
-- Always render the PDF with `![...](path)` (note the leading `!`) on its own line, never a plain `[...](path)` link or a bare path.
+- Always wrap paths in `<...>` inside links: file names usually contain spaces.
+- Always render the PDF with `![...](<path>)` (note the leading `!`) on its own line, never a plain `[...](path)` link or a bare path.
 - Use the template verbatim. Don't reword it, add a preamble or mention that the PDF is searchable. End with the page count.
 - If miniscan exits non-zero, surface its error message:
   - "no pages scanned": ask the user to load paper into the feeder.
